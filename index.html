@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ไพ่ประจำวัน – ข้อความฮีลใจ</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #6b5cff, #c77dff);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .app {
+    background: rgba(0,0,0,0.25);
+    border-radius: 20px;
+    padding: 24px 18px 28px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+  }
+  .subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+  }
+  button {
+    background: #ffd166;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 24px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  }
+  button:active {
+    transform: scale(0.97);
+  }
+  .card-box {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 16px;
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+  .card-name {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .card-message {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .footer {
+    margin-top: 16px;
+    font-size: 12px;
+    opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <h1>🔮 ไพ่ประจำวัน</h1>
+  <div class="subtitle">ข้อความฮีลใจสำหรับคุณวันนี้</div>
+
+  <button onclick="drawCard()">สุ่มไพ่วันนี้</button>
+
+  <div class="card-box" id="cardBox">
+    <div class="card-name" id="cardName"></div>
+    <div class="card-message" id="cardMessage"></div>
+  </div>
+
+  <div class="footer">วันนี้คุณเก่งมากแล้วนะ 💗</div>
+</div>
+
+<script>
+const cards = [
+  {
+    name: "The Sun",
+    message: "วันนี้มีพลังบวกอยู่รอบตัวคุณ อย่าลืมเปิดใจรับความสุขเล็กๆ น้อยๆ ความสบายใจจะค่อยๆ กลับมา"
+  },
+  {
+    name: "The Star",
+    message: "แม้จะรู้สึกเหนื่อยหรือท้ออยู่บ้าง แต่ความหวังยังไม่หายไปไหน คุณกำลังเยียวยาหัวใจตัวเองอยู่เงียบๆ"
+  },
+  {
+    name: "The Empress",
+    message: "วันนี้เหมาะกับการดูแลตัวเอง ให้ความอ่อนโยนกับใจตัวเองบ้าง คุณไม่จำเป็นต้องเก่งตลอดเวลา"
+  },
+  {
+    name: "The Hermit",
+    message: "การอยู่เงียบๆ กับตัวเองวันนี้ไม่ใช่เรื่องแย่ บางครั้งคำตอบที่เราตามหา อยู่ในความสงบ"
+  },
+  {
+    name: "Temperance",
+    message: "ทุกอย่างกำลังค่อยๆ เข้าที่ อย่ากดดันตัวเองมากไป ความพอดีคือกุญแจของวันนี้"
+  }
+];
+
+function drawCard() {
+  const randomIndex = Math.floor(Math.random() * cards.length);
+  const card = cards[randomIndex];
+
+  document.getElementById("cardName").innerText = "🃏 " + card.name;
+  document.getElementById("cardMessage").innerText = "✨ " + card.message;
+
+  document.getElementById("cardBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>
